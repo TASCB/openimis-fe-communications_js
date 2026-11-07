@@ -301,7 +301,7 @@ function PostCard({ ctx, post }) {
               </Tooltip>
             )}
             <Menu anchorEl={menuAnchor} keepMounted={false} open={!!menuAnchor} onClose={() => setMenuAnchor(null)}>
-              {canPublish && state !== 'pending' && (
+              {canPublish && (published || post.canPublish) && (
                 <MenuItem
                   onClick={() => {
                     setMenuAnchor(null);

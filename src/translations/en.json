@@ -407,7 +407,7 @@
   "communications.approval.status.pending": "Pending Approval",
   "communications.approval.status.approved": "Approved",
   "communications.approval.status.rejected": "Rejected",
-  "communications.post.pendingApproval": "Awaiting communication officer approval",
+  "communications.post.pendingApproval": "Awaiting the Communications Manager's approval",
   "communications.post.submitForApproval": "Submit for Approval",
   "communications.post.submitting": "Submitting...",
   "communications.post.submitted": "Post submitted for approval",
