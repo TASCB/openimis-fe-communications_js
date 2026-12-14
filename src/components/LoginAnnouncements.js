@@ -24,9 +24,25 @@ function LoginAnnouncements() {
     dispatch(fetchAnnouncements());
   }, []);
 
+  const userId = useSelector((state) => state.core?.user?.id ?? '');
+  const closedKey = `communications.announcements.closed:${userId}`;
+  const closedIds = () => {
+    try { return JSON.parse(window.sessionStorage.getItem(closedKey)) || []; } catch (e) { return []; }
+  };
+
+  // Closing without "Read" hides them for this browser session; a new announcement shows again.
   useEffect(() => {
-    if (fetched && announcements.length) setOpen(true);
+    if (!fetched || !announcements.length) return;
+    const closed = closedIds();
+    if (announcements.some((a) => !closed.includes(a.uuid))) setOpen(true);
   }, [fetched]);
+
+  const onClose = () => {
+    try {
+      window.sessionStorage.setItem(closedKey, JSON.stringify(announcements.map((a) => a.uuid)));
+    } catch (e) { /* storage unavailable: it simply shows again */ }
+    setOpen(false);
+  };
 
   const label = formatMessage(intl, 'communications', 'communications.announcement.read');
   const onDismiss = (postId) => dispatch(dismissAnnouncement(postId, label));
@@ -44,7 +60,7 @@ function LoginAnnouncements() {
       open={open}
       onDismiss={onDismiss}
       onOpen={canOpenFeed ? onOpen : null}
-      onClose={() => setOpen(false)}
+      onClose={onClose}
       intl={intl}
     />
   );
